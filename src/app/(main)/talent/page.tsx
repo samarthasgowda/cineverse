@@ -125,7 +125,7 @@ export default function TalentDiscoveryPage() {
                   <p className="text-sm text-zinc-400">{talent.role}</p>
                   
                   <div className="mt-3 flex flex-col gap-2 w-full">
-                    <Badge variant="outline" className={\`w-full justify-center \${talent.verification.includes('Elite') ? 'border-amber-500 text-amber-500' : 'border-indigo-500 text-indigo-400'}\`}>
+                    <Badge variant="outline" className={`w-full justify-center \${talent.verification.includes('Elite') ? 'border-amber-500 text-amber-500' : 'border-indigo-500 text-indigo-400'}`}>
                       {talent.verification}
                     </Badge>
                     <div className="flex justify-between text-sm mt-2 border-t border-zinc-800 pt-2">

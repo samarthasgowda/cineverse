@@ -25,7 +25,7 @@ export default function PortfolioPage({ params }: { params: { username: string }
       {/* Cover Image */}
       <div 
         className="h-64 md:h-80 w-full bg-zinc-900 bg-cover bg-center relative"
-        style={{ backgroundImage: \`url(\${mockUser.coverImage})\` }}
+        style={{ backgroundImage: `url(\${mockUser.coverImage})` }}
       >
         <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 to-transparent"></div>
       </div>
@@ -111,7 +111,7 @@ export default function PortfolioPage({ params }: { params: { username: string }
                     <Card key={i} className="bg-zinc-900 border-zinc-800 overflow-hidden group cursor-pointer hover:border-zinc-700 transition-colors">
                       <div className="aspect-video bg-zinc-800 relative">
                         <img 
-                          src={\`https://images.unsplash.com/photo-\${1500000000000 + i}?q=80&w=600&auto=format&fit=crop\`} 
+                          src={`https://images.unsplash.com/photo-\${1500000000000 + i}?q=80&w=600&auto=format&fit=crop`} 
                           alt="Thumbnail" 
                           className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity"
                         />

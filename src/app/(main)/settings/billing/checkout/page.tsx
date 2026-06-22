@@ -1,13 +1,13 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
-import { createClientComponentClient } from '@supabase/auth-helpers-nextjs'
+import { createClient } from '@/lib/supabase/client'
 import { QrCode, Upload, CheckCircle2 } from 'lucide-react'
 
 const PLAN_PRICES: Record<string, number> = {
@@ -22,13 +22,13 @@ const PLAN_NAMES: Record<string, string> = {
   'production_enterprise': 'Production Enterprise'
 }
 
-export default function ManualCheckoutPage() {
+function CheckoutForm() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const planId = searchParams.get('plan') || 'creator_premium'
   const amount = PLAN_PRICES[planId] || 999
 
-  const supabase = createClientComponentClient()
+  const supabase = createClient()
   const [user, setUser] = useState<any>(null)
   
   const [utrNumber, setUtrNumber] = useState('')
@@ -55,7 +55,7 @@ export default function ManualCheckoutPage() {
     try {
       // 1. Upload Screenshot to Supabase Storage
       const fileExt = file.name.split('.').pop()
-      const filePath = \`\${user.id}/\${Date.now()}.\${fileExt}\`
+      const filePath = `\${user.id}/\${Date.now()}.\${fileExt}`
       
       const { data: uploadData, error: uploadError } = await supabase.storage
         .from('payment_receipts')
@@ -85,7 +85,7 @@ export default function ManualCheckoutPage() {
 
       setIsSuccess(true)
     } catch (error: any) {
-      alert(\`Error submitting payment: \${error.message}\`)
+      alert(`Error submitting payment: \${error.message}`)
     } finally {
       setIsSubmitting(false)
     }
@@ -242,5 +242,13 @@ export default function ManualCheckoutPage() {
         </div>
       </div>
     </div>
+  )
+}
+
+export default function ManualCheckoutPage() {
+  return (
+    <Suspense fallback={<div>Loading checkout...</div>}>
+      <CheckoutForm />
+    </Suspense>
   )
 }

@@ -165,7 +165,7 @@ export default function VideoPage({ params }: { params: { id: string } }) {
                       {[1, 2, 3, 4, 5].map(star => (
                         <Star 
                           key={star} 
-                          className={\`w-6 h-6 cursor-pointer transition-colors \${(ratingScores[criterion] || 0) >= star ? 'fill-amber-500 text-amber-500' : 'text-zinc-700 hover:text-zinc-500'}\`} 
+                          className={`w-6 h-6 cursor-pointer transition-colors \${(ratingScores[criterion] || 0) >= star ? 'fill-amber-500 text-amber-500' : 'text-zinc-700 hover:text-zinc-500'}`} 
                           onClick={() => handleScoreChange(criterion, star)}
                         />
                       ))}
@@ -225,7 +225,7 @@ export default function VideoPage({ params }: { params: { id: string } }) {
                         placeholder="How can they improve?" 
                         value={suggestions}
                         onChange={e => setSuggestions(e.target.value)}
-                        className={\`bg-zinc-950 border-zinc-800 text-sm \${isSuggestionsMandatory && suggestions.length < 20 ? 'border-rose-900 focus-visible:ring-rose-500' : ''}\`} 
+                        className={`bg-zinc-950 border-zinc-800 text-sm \${isSuggestionsMandatory && suggestions.length < 20 ? 'border-rose-900 focus-visible:ring-rose-500' : ''}`} 
                       />
                       {isSuggestionsMandatory && (
                         <p className="text-xs text-rose-500 text-right">{suggestions.length}/20 chars</p>

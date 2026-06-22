@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { createClientComponentClient } from '@supabase/auth-helpers-nextjs'
+import { createClient } from '@/lib/supabase/client'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -11,7 +11,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { UploadCloud, CheckCircle2, Film } from 'lucide-react'
 
 export default function UploadStudioPage() {
-  const supabase = createClientComponentClient()
+  const supabase = createClient()
   
   const [file, setFile] = useState<File | null>(null)
   const [uploadProgress, setUploadProgress] = useState(0)
@@ -54,7 +54,7 @@ export default function UploadStudioPage() {
 
       // 2. Direct-to-Storage Upload
       const fileExt = file.name.split('.').pop()
-      const filePath = \`\${userData.user.id}/\${videoId}.\${fileExt}\`
+      const filePath = `\${userData.user.id}/\${videoId}.\${fileExt}`
 
       // Note: We use XHR for progress tracking, but Supabase standard JS client 
       // is simpler for MVP. Real apps use TUS protocol for resumeable massive uploads.
@@ -166,7 +166,7 @@ export default function UploadStudioPage() {
                 <div className="py-12 px-6 flex flex-col items-center space-y-4">
                   <h3 className="text-xl font-medium animate-pulse">Uploading securely to storage...</h3>
                   <div className="w-full max-w-md h-3 bg-zinc-800 rounded-full overflow-hidden">
-                    <div className="h-full bg-indigo-500 transition-all duration-500" style={{ width: \`\${uploadProgress}%\` }} />
+                    <div className="h-full bg-indigo-500 transition-all duration-500" style={{ width: `\${uploadProgress}%` }} />
                   </div>
                   <p className="text-sm text-zinc-400">{uploadProgress}% Complete</p>
                 </div>

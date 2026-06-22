@@ -48,7 +48,7 @@ export async function getFollowingFeed(userId: string, limit = 20): Promise<Feed
 
   // 3. Map to generic FeedActivity interface
   const feed: FeedActivity[] = recentUploads.map(video => ({
-    id: \`upload-\${video.id}\`,
+    id: `upload-\${video.id}`,
     type: 'NEW_UPLOAD',
     actorId: video.uploader.id,
     actorName: video.uploader.full_name,

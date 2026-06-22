@@ -54,7 +54,7 @@ export default function InboxPage() {
             <div 
               key={prop.id}
               onClick={() => setActiveProposal(prop)}
-              className={\`p-4 border-b border-zinc-800 cursor-pointer transition-colors \${activeProposal.id === prop.id ? 'bg-zinc-900' : 'hover:bg-zinc-900/50'}\`}
+              className={`p-4 border-b border-zinc-800 cursor-pointer transition-colors \${activeProposal.id === prop.id ? 'bg-zinc-900' : 'hover:bg-zinc-900/50'}`}
             >
               <div className="flex justify-between items-start mb-2">
                 <div className="flex items-center gap-3">
@@ -67,7 +67,7 @@ export default function InboxPage() {
                     <p className="text-xs text-zinc-400">{prop.title}</p>
                   </div>
                 </div>
-                <Badge variant="outline" className={\`text-xs \${prop.status === 'Negotiating' ? 'border-amber-500 text-amber-500' : 'border-emerald-500 text-emerald-400'}\`}>
+                <Badge variant="outline" className={`text-xs \${prop.status === 'Negotiating' ? 'border-amber-500 text-amber-500' : 'border-emerald-500 text-emerald-400'}`}>
                   {prop.status}
                 </Badge>
               </div>
@@ -99,8 +99,8 @@ export default function InboxPage() {
         {/* Chat Messages */}
         <div className="flex-1 p-6 overflow-y-auto space-y-6">
           {MOCK_CHAT.map(msg => (
-            <div key={msg.id} className={\`flex \${msg.senderId === 'me' ? 'justify-end' : 'justify-start'}\`}>
-              <div className={\`max-w-[70%] \${msg.senderId === 'me' ? 'bg-indigo-600' : 'bg-zinc-800'} rounded-lg p-4\`}>
+            <div key={msg.id} className={`flex \${msg.senderId === 'me' ? 'justify-end' : 'justify-start'}`}>
+              <div className={`max-w-[70%] \${msg.senderId === 'me' ? 'bg-indigo-600' : 'bg-zinc-800'} rounded-lg p-4`}>
                 <p className="text-sm leading-relaxed">{msg.text}</p>
                 
                 {msg.attachments && (
@@ -114,7 +114,7 @@ export default function InboxPage() {
                   </div>
                 )}
                 
-                <p className={\`text-xs mt-2 \${msg.senderId === 'me' ? 'text-indigo-200' : 'text-zinc-500'} text-right\`}>
+                <p className={`text-xs mt-2 \${msg.senderId === 'me' ? 'text-indigo-200' : 'text-zinc-500'} text-right`}>
                   {msg.time}
                 </p>
               </div>

@@ -54,7 +54,7 @@ export default function IndustryCRMPage() {
             const columnItems = items.filter(i => i.columnId === column.id)
             
             return (
-              <div key={column.id} className={\`flex-1 min-w-[300px] rounded-lg border border-zinc-800 bg-zinc-900/50 p-4\`}>
+              <div key={column.id} className={`flex-1 min-w-[300px] rounded-lg border border-zinc-800 bg-zinc-900/50 p-4`}>
                 <div className="flex justify-between items-center mb-4">
                   <h3 className="font-semibold">{column.title}</h3>
                   <Badge variant="secondary" className="bg-zinc-800">{columnItems.length}</Badge>

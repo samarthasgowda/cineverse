@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter }
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { CheckCircle2, CreditCard, Receipt, Zap } from 'lucide-react'
-import { createClientComponentClient } from '@supabase/auth-helpers-nextjs'
+import { createClient } from '@/lib/supabase/client'
 
 // We extend the Window interface to recognize the Razorpay checkout script
 declare global {
@@ -25,7 +25,7 @@ const loadRazorpayScript = () => {
 }
 
 export default function BillingDashboardPage() {
-  const supabase = createClientComponentClient()
+  const supabase = createClient()
   const [user, setUser] = useState<any>(null)
   const [isProcessing, setIsProcessing] = useState(false)
   const [credits, setCredits] = useState(0)
@@ -87,7 +87,7 @@ export default function BillingDashboardPage() {
         handler: function (response: any) {
           // In production, the webhook actually handles the fulfillment securely.
           // This client-side handler is mostly to show a success UI state to the user.
-          alert(\`Payment successful! Payment ID: \${response.razorpay_payment_id}\`)
+          alert(`Payment successful! Payment ID: \${response.razorpay_payment_id}`)
           
           // Optimistically update the UI while webhook processes
           setActivePlan(planId)
@@ -103,7 +103,7 @@ export default function BillingDashboardPage() {
 
       const rzp = new window.Razorpay(options)
       rzp.on('payment.failed', function (response: any){
-        alert(\`Payment Failed: \${response.error.description}\`)
+        alert(`Payment Failed: \${response.error.description}`)
       })
       rzp.open()
 

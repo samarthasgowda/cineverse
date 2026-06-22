@@ -21,10 +21,10 @@ export async function generateAIReviewSummary(videoId: string) {
 
   // 2. Format the reviews for the AI prompt
   const reviewText = reviews.map(r => 
-    \`Score: \${r.overall_score}\\nStrengths: \${r.strengths}\\nWeaknesses: \${r.weaknesses}\\nSuggestions: \${r.suggestions}\`
+    `Score: \${r.overall_score}\\nStrengths: \${r.strengths}\\nWeaknesses: \${r.weaknesses}\\nSuggestions: \${r.suggestions}`
   ).join('\\n---\\n')
 
-  const prompt = \`
+  const prompt = `
     Analyze the following audience and industry reviews for a short film.
     Provide a JSON response with the following structure:
     {
@@ -36,7 +36,7 @@ export async function generateAIReviewSummary(videoId: string) {
 
     Reviews:
     \${reviewText}
-  \`
+  `
 
   try {
     /* 

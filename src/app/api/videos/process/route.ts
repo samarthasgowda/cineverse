@@ -34,14 +34,14 @@ export async function POST(req: Request) {
 
     // 2. Tell Mux to download this file and process it
     // In local dev without Mux keys, this will fail. We'll wrap it safely.
-    let asset;
+    let asset: any;
     try {
       asset = await mux.video.assets.create({
         input: [{ url: signedUrlData.signedUrl }],
         playback_policy: ['public'],
         video_quality: 'basic', // Or 'premium' for 4K
         passthrough: videoId, // We use passthrough to link the Mux asset back to our DB video_id
-      })
+      } as any)
     } catch (muxError) {
       console.warn("Mux SDK Error (likely missing keys):", muxError)
       

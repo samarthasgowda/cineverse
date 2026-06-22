@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { createRouteHandlerClient } from '@supabase/auth-helpers-nextjs'
+import { createClient as createServerClient } from '@/lib/supabase/server'
 import { cookies } from 'next/headers'
 import { createClient } from '@supabase/supabase-js'
 
@@ -11,7 +11,7 @@ const supabaseAdmin = createClient(
 
 export async function POST(req: Request) {
   try {
-    const supabase = createRouteHandlerClient({ cookies })
+    const supabase = await createServerClient()
     const { data: { user } } = await supabase.auth.getUser()
 
     if (!user) {
@@ -44,7 +44,7 @@ export async function POST(req: Request) {
 
     if (fetchErr || !request) throw new Error('Payment request not found')
     if (request.status !== 'pending_review' && request.status !== 'under_verification') {
-      throw new Error(\`Payment is already \${request.status}\`)
+      throw new Error(`Payment is already \${request.status}`)
     }
 
     // 2. Update Request Status
@@ -100,7 +100,7 @@ export async function POST(req: Request) {
         })
     }
 
-    return NextResponse.json({ status: 'ok', message: \`Payment \${action} successfully.\` })
+    return NextResponse.json({ status: 'ok', message: `Payment \${action} successfully.` })
 
   } catch (error: any) {
     console.error('Admin Approval Error:', error)

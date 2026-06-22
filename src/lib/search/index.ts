@@ -29,7 +29,7 @@ export class SupabaseSearchProvider implements SearchProvider {
     let query = supabase.from('users').select('*, portfolios(*), talent_discovery_scores(*)')
     
     if (filters.query) {
-      query = query.ilike('full_name', \`%\${filters.query}%\`)
+      query = query.ilike('full_name', `%\${filters.query}%`)
     }
     
     // ... apply other filters like roles, verificationLevel using Supabase syntax
@@ -48,7 +48,7 @@ export class SupabaseSearchProvider implements SearchProvider {
     let query = supabase.from('casting_calls').select('*').eq('status', 'Open')
     
     if (filters.query) {
-      query = query.ilike('title', \`%\${filters.query}%\`)
+      query = query.ilike('title', `%\${filters.query}%`)
     }
     
     const { data, error } = await query

@@ -35,7 +35,7 @@ export async function POST(req: Request) {
           .eq('id', videoId)
 
         if (error) throw error
-        console.log(\`Video \${videoId} is Ready! Playback ID: \${playbackId}\`)
+        console.log(`Video \${videoId} is Ready! Playback ID: \${playbackId}`)
       }
     }
 

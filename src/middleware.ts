@@ -31,7 +31,7 @@ const billingRateLimiter = redis
   : null
 
 export async function middleware(request: NextRequest) {
-  const ip = request.ip || '127.0.0.1'
+  const ip = (request as any).ip || request.headers.get('x-forwarded-for') || '127.0.0.1'
   const path = request.nextUrl.pathname
 
   // Apply Security Headers to all requests

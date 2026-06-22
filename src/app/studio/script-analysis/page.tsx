@@ -19,8 +19,8 @@ const MOCK_RESULT: ScriptAnalysisResult = {
   audience_appeal: "High appeal for A24/Neon demographics.",
   production_complexity: "Moderate. Requires significant VFX for the third act.",
   detailed_feedback: [
-    { category: "Pacing", comment: "The second act drags slightly. Consider combining scenes 45 and 46." },
-    { category: "Dialogue", comment: "The protagonist's internal monologue could be better shown through action rather than voiceover." }
+    { category: "Pacing", comment: "The second act drags slightly. Consider combining scenes 45 and 46.", score: 6 },
+    { category: "Dialogue", comment: "The protagonist's internal monologue could be better shown through action rather than voiceover.", score: 7 }
   ]
 }
 
@@ -156,7 +156,7 @@ function MetricRow({ label, score }: { label: string, score: number }) {
     <div className="flex items-center gap-4 text-sm">
       <div className="w-32 text-zinc-400 font-medium">{label}</div>
       <div className="flex-1 h-2 bg-zinc-800 rounded-full overflow-hidden">
-        <div className={\`h-full \${colorClass}\`} style={{ width: \`\${pct}%\` }} />
+        <div className={`h-full \${colorClass}`} style={{ width: `\${pct}%` }} />
       </div>
       <div className="w-8 text-right font-bold">{score.toFixed(1)}</div>
     </div>

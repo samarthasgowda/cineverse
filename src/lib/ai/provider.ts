@@ -159,7 +159,7 @@ export class GeminiEngineProvider implements AIEngineProvider {
     };
     
     try {
-      return await this.safeGenerate("gemini-2.5-flash", \`Generate 3 highly clickable thumbnail concepts for a video about: \${videoContext}\`, schema);
+      return await this.safeGenerate("gemini-2.5-flash", `Generate 3 highly clickable thumbnail concepts for a video about: \${videoContext}`, schema);
     } catch {
       return [{ concept_name: "Action Shot", predicted_ctr: 8.5, visual_strength_score: 9.0, suggestions: "High contrast." }];
     }
@@ -183,9 +183,9 @@ export class GeminiEngineProvider implements AIEngineProvider {
     };
 
     try {
-      return await this.safeGenerate("gemini-2.5-flash", \`Extract search filters from this user query: "\${query}"\`, schema);
+      return await this.safeGenerate("gemini-2.5-flash", `Extract search filters from this user query: "\${query}"`, schema);
     } catch {
-      return { roles: ['Actor'], genres: ['Comedy'], query: query };
+      return { roles: ['Actor'], query: query } as any;
     }
   }
 
@@ -195,7 +195,7 @@ export class GeminiEngineProvider implements AIEngineProvider {
       items: { type: Type.STRING }
     };
     try {
-      return await this.safeGenerate("gemini-2.5-flash", \`Given this user stats: \${JSON.stringify(userData)}, provide 3 actionable tips to achieve verification.\`, schema);
+      return await this.safeGenerate("gemini-2.5-flash", `Given this user stats: \${JSON.stringify(userData)}, provide 3 actionable tips to achieve verification.`, schema);
     } catch {
       return ["Improve retention.", "Upload more projects."];
     }
@@ -213,7 +213,7 @@ export class GeminiEngineProvider implements AIEngineProvider {
     };
 
     try {
-      return await this.safeGenerate("gemini-2.5-flash", \`Analyze these reviews and provide a summary and sentiment score: \${JSON.stringify(reviews)}\`, schema);
+      return await this.safeGenerate("gemini-2.5-flash", `Analyze these reviews and provide a summary and sentiment score: \${JSON.stringify(reviews)}`, schema);
     } catch {
       return {
         consensus: "Viewers generally enjoyed the cinematography but felt the pacing was slow.",
@@ -234,7 +234,7 @@ export class GeminiEngineProvider implements AIEngineProvider {
     };
 
     try {
-      return await this.safeGenerate("gemini-2.5-flash", \`Classify the genres for title: \${title}, desc: \${description}\`, schema);
+      return await this.safeGenerate("gemini-2.5-flash", `Classify the genres for title: \${title}, desc: \${description}`, schema);
     } catch {
       return { primary_genre: "Drama", secondary_genres: ["Thriller"] };
     }

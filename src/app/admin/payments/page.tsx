@@ -5,12 +5,12 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter }
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
-import { createClientComponentClient } from '@supabase/auth-helpers-nextjs'
+import { createClient } from '@/lib/supabase/client'
 import { CheckCircle2, XCircle, Search, ExternalLink } from 'lucide-react'
 import Image from 'next/image'
 
 export default function AdminPaymentsDashboard() {
-  const supabase = createClientComponentClient()
+  const supabase = createClient()
   const [requests, setRequests] = useState<any[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [searchTerm, setSearchTerm] = useState('')
@@ -32,7 +32,7 @@ export default function AdminPaymentsDashboard() {
   }, [])
 
   const handleAction = async (id: string, action: 'approved' | 'rejected') => {
-    if (!confirm(\`Are you sure you want to mark this payment as \${action}?\`)) return
+    if (!confirm(`Are you sure you want to mark this payment as \${action}?`)) return
 
     setProcessingId(id)
     try {
@@ -42,17 +42,17 @@ export default function AdminPaymentsDashboard() {
         body: JSON.stringify({ 
           paymentRequestId: id, 
           action,
-          notes: \`Manual \${action} by admin\`
+          notes: `Manual \${action} by admin`
         })
       })
 
       const data = await response.json()
       if (!response.ok) throw new Error(data.error)
       
-      alert(\`Success: \${data.message}\`)
+      alert(`Success: \${data.message}`)
       fetchRequests() // Refresh the list
     } catch (err: any) {
-      alert(\`Error: \${err.message}\`)
+      alert(`Error: \${err.message}`)
     } finally {
       setProcessingId(null)
     }
