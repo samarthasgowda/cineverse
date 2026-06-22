@@ -1,0 +1,1 @@
+export default function IndustryLayout({ children }: { children: React.ReactNode }) { return <div className="flex min-h-screen"><aside className="w-64 bg-zinc-900 border-r border-zinc-800 p-4">Industry CRM</aside><main className="flex-1">{children}</main></div>; }

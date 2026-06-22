@@ -1,0 +1,1 @@
+export default function StudioLayout({ children }: { children: React.ReactNode }) { return <div className="flex min-h-screen"><aside className="w-64 bg-zinc-950 text-white p-4">Studio Sidebar</aside><main className="flex-1 bg-zinc-900 text-white">{children}</main></div>; }

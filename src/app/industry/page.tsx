@@ -1,0 +1,1 @@
+export default function IndustryDashboard() { return <div className="p-8">Industry Dashboard</div>; }

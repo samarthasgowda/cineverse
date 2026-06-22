@@ -1,0 +1,1 @@
+export default function StudioDashboard() { return <div className="p-8">Studio Dashboard</div>; }
